@@ -876,7 +876,6 @@ export default function App() {
                             Username
                           </label>
                           <span className="text-[11px] text-slate-400">
-                            Enrolment No.
                           </span>
                         </div>
 
