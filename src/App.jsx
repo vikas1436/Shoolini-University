@@ -110,9 +110,9 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           prefersReducedMotion
             ? undefined
             : {
-                x: [0, -90, 40, 0],
-                y: [0, 70, -35, 0],
-                scale: [1, 1.22, 0.9, 1],
+                x: [0, -70, 35, 0],
+                y: [0, 55, -30, 0],
+                scale: [1, 1.2, 0.92, 1],
               }
         }
         transition={{
@@ -120,7 +120,7 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -right-24 -top-28 h-[460px] w-[460px] rounded-full bg-gradient-to-br from-blue-500/35 via-cyan-400/25 to-indigo-500/30 blur-[85px]"
+        className="absolute -right-24 -top-28 h-[300px] w-[300px] rounded-full bg-gradient-to-br from-blue-500/35 via-cyan-400/25 to-indigo-500/30 blur-[70px] sm:h-[420px] sm:w-[420px] sm:blur-[85px] lg:h-[460px] lg:w-[460px]"
       />
 
       <motion.div
@@ -128,9 +128,9 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           prefersReducedMotion
             ? undefined
             : {
-                x: [0, 95, -40, 0],
-                y: [0, -70, 35, 0],
-                scale: [1, 0.88, 1.18, 1],
+                x: [0, 75, -35, 0],
+                y: [0, -55, 30, 0],
+                scale: [1, 0.9, 1.16, 1],
               }
         }
         transition={{
@@ -138,7 +138,7 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute -bottom-32 -left-24 h-[480px] w-[480px] rounded-full bg-gradient-to-tr from-indigo-500/35 via-blue-400/25 to-violet-400/30 blur-[90px]"
+        className="absolute -bottom-32 -left-24 h-[320px] w-[320px] rounded-full bg-gradient-to-tr from-indigo-500/35 via-blue-400/25 to-violet-400/30 blur-[75px] sm:h-[440px] sm:w-[440px] sm:blur-[90px] lg:h-[480px] lg:w-[480px]"
       />
 
       <motion.div
@@ -146,9 +146,9 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           prefersReducedMotion
             ? undefined
             : {
-                x: [0, 75, -60, 0],
-                y: [0, 50, -45, 0],
-                scale: [1, 1.2, 0.92, 1],
+                x: [0, 60, -45, 0],
+                y: [0, 40, -35, 0],
+                scale: [1, 1.18, 0.93, 1],
               }
         }
         transition={{
@@ -156,7 +156,7 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute left-[22%] top-[14%] h-[360px] w-[360px] rounded-full bg-gradient-to-r from-rose-400/25 via-fuchsia-300/20 to-amber-300/20 blur-[95px]"
+        className="absolute left-[18%] top-[14%] h-[240px] w-[240px] rounded-full bg-gradient-to-r from-rose-400/25 via-fuchsia-300/20 to-amber-300/20 blur-[80px] sm:h-[320px] sm:w-[320px] sm:blur-[95px] lg:h-[360px] lg:w-[360px]"
       />
 
       <motion.div
@@ -164,9 +164,9 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           prefersReducedMotion
             ? undefined
             : {
-                x: [0, -65, 55, 0],
-                y: [0, -50, 40, 0],
-                scale: [0.95, 1.15, 0.95],
+                x: [0, -50, 40, 0],
+                y: [0, -40, 32, 0],
+                scale: [0.95, 1.14, 0.95],
               }
         }
         transition={{
@@ -174,14 +174,14 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           repeat: Infinity,
           ease: "easeInOut",
         }}
-        className="absolute bottom-[10%] right-[16%] h-[320px] w-[320px] rounded-full bg-gradient-to-tl from-cyan-400/30 via-sky-300/25 to-blue-400/25 blur-[90px]"
+        className="absolute bottom-[10%] right-[12%] h-[220px] w-[220px] rounded-full bg-gradient-to-tl from-cyan-400/30 via-sky-300/25 to-blue-400/25 blur-[75px] sm:h-[300px] sm:w-[300px] sm:blur-[90px] lg:h-[320px] lg:w-[320px]"
       />
 
-      {/* INTERACTIVE CURSOR SPOTLIGHT */}
+      {/* INTERACTIVE CURSOR SPOTLIGHT (MOUSE/POINTER ONLY) */}
       {!prefersReducedMotion && (
         <motion.div
           style={{ x: smoothX, y: smoothY }}
-          className="fixed left-0 top-0"
+          className="fixed left-0 top-0 hidden md:block"
         >
           <div
             className="h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full"
@@ -199,7 +199,7 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
         style={{
           backgroundImage:
             "linear-gradient(to right, rgba(37, 99, 235, 0.055) 1px, transparent 1px), linear-gradient(to bottom, rgba(37, 99, 235, 0.055) 1px, transparent 1px)",
-          backgroundSize: "48px 48px",
+          backgroundSize: "44px 44px",
           maskImage:
             "radial-gradient(ellipse at center, black 45%, transparent 92%)",
           WebkitMaskImage:
@@ -237,7 +237,6 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           </linearGradient>
         </defs>
 
-        {/* Base gentle waves */}
         <path
           d="M-80 260 C 240 130, 520 390, 840 250 C 1140 120, 1320 310, 1520 210"
           fill="none"
@@ -258,7 +257,6 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
           strokeDasharray="6 8"
         />
 
-        {/* Traveling light streaks along waves */}
         {!prefersReducedMotion && (
           <>
             <motion.path
@@ -285,14 +283,14 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
         )}
       </motion.svg>
 
-      {/* ROTATING ORBITAL RINGS */}
+      {/* ROTATING ORBITAL RINGS (SCALED FOR PHONE, TABLET & DESKTOP) */}
       <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <motion.div
           animate={prefersReducedMotion ? undefined : { rotate: 360 }}
           transition={{ duration: 36, repeat: Infinity, ease: "linear" }}
-          className="relative h-[640px] w-[640px] rounded-full border border-blue-500/15"
+          className="relative h-[340px] w-[340px] rounded-full border border-blue-500/15 sm:h-[520px] sm:w-[520px] lg:h-[640px] lg:w-[640px]"
         >
-          <span className="absolute -top-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-blue-500/75 shadow-[0_0_16px_rgba(59,130,246,0.85)]" />
+          <span className="absolute -top-1.5 left-1/2 h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-blue-500/75 shadow-[0_0_16px_rgba(59,130,246,0.85)] sm:h-3 sm:w-3" />
           <span className="absolute -bottom-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-cyan-400/70 shadow-[0_0_12px_rgba(34,211,238,0.8)]" />
         </motion.div>
       </div>
@@ -301,7 +299,7 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
         <motion.div
           animate={prefersReducedMotion ? undefined : { rotate: -360 }}
           transition={{ duration: 52, repeat: Infinity, ease: "linear" }}
-          className="relative h-[920px] w-[920px] rounded-full border border-dashed border-indigo-500/15"
+          className="relative h-[520px] w-[520px] rounded-full border border-dashed border-indigo-500/15 sm:h-[760px] sm:w-[760px] lg:h-[920px] lg:w-[920px]"
         >
           <span className="absolute bottom-8 right-[20%] h-2.5 w-2.5 rounded-full bg-indigo-500/70 shadow-[0_0_14px_rgba(99,102,241,0.8)]" />
           <span className="absolute left-[18%] top-12 h-2 w-2 rounded-full bg-rose-400/70 shadow-[0_0_12px_rgba(251,113,133,0.8)]" />
@@ -319,7 +317,7 @@ function BackgroundBackdrop({ smoothX, smoothY, prefersReducedMotion }) {
               repeatDelay: 2.5,
               ease: "easeInOut",
             }}
-            className="h-full w-72 bg-gradient-to-r from-transparent via-white/55 to-transparent blur-2xl"
+            className="h-full w-48 bg-gradient-to-r from-transparent via-white/55 to-transparent blur-2xl sm:w-72"
           />
         </div>
       )}
@@ -363,20 +361,20 @@ function PortalHeader({ prefersReducedMotion }) {
       initial={prefersReducedMotion ? undefined : { opacity: 0, y: -14 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-      className="relative z-10 shrink-0 border-b border-white/80 bg-white/70 backdrop-blur-xl"
+      className="relative z-10 shrink-0 border-b border-white/80 bg-white/75 backdrop-blur-xl"
     >
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-3 px-4 sm:h-[58px] sm:px-6 lg:px-10">
-        <div className="flex min-w-0 items-center gap-2.5">
+      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-2 px-3 sm:h-[58px] sm:gap-3 sm:px-6 lg:px-10">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-2.5">
           <motion.span
             whileHover={prefersReducedMotion ? undefined : { rotate: 8, scale: 1.06 }}
             transition={{ type: "spring", stiffness: 360, damping: 18 }}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm shadow-blue-600/25"
+            className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm shadow-blue-600/25 sm:h-8 sm:w-8"
           >
-            <GraduationCap size={17} />
+            <GraduationCap size={16} className="sm:h-[17px] sm:w-[17px]" />
           </motion.span>
 
           <div className="min-w-0">
-            <p className="truncate text-xs font-bold tracking-tight text-slate-900 sm:text-sm">
+            <p className="truncate text-[11.5px] font-bold tracking-tight text-slate-900 sm:text-sm">
               <span className="sm:hidden">University ERP</span>
               <span className="hidden sm:inline">Shoolini University ERP</span>
             </p>
@@ -400,22 +398,22 @@ function PortalHeader({ prefersReducedMotion }) {
             Powered by
           </span>
 
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200/80 bg-white/95 px-2 py-1 shadow-xs sm:gap-3.5 sm:px-3.5 sm:py-1">
+          <div className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/95 px-2 py-1 shadow-xs sm:gap-3 sm:px-3 sm:py-1">
             <Logo
               type="elogisol"
               alt="ELOGISOL"
-              className="h-5 w-auto max-w-[74px] sm:h-6 sm:max-w-[108px]"
+              className="h-4 w-auto max-w-[58px] sm:h-6 sm:max-w-[104px]"
             />
 
             <span
               aria-hidden="true"
-              className="h-4 w-px bg-slate-200 sm:h-5"
+              className="h-3.5 w-px bg-slate-200 sm:h-5"
             />
 
             <Logo
               type="suyo"
               alt="SUYOG"
-              className="h-6 w-auto max-w-[72px] mix-blend-multiply sm:h-7 sm:max-w-[108px]"
+              className="h-5 w-auto max-w-[58px] mix-blend-multiply sm:h-7 sm:max-w-[104px]"
             />
           </div>
         </div>
@@ -430,9 +428,9 @@ function GuidelinesCard({ prefersReducedMotion }) {
       initial={prefersReducedMotion ? undefined : { opacity: 0, y: 18 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.12, ease: EASE_OUT_EXPO }}
-      className="overflow-hidden rounded-2xl border border-white/90 bg-white/75 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_14px_34px_-10px_rgba(15,23,42,0.09)] ring-1 ring-slate-900/[0.05] backdrop-blur-xl"
+      className="overflow-hidden rounded-2xl border border-white/90 bg-white/80 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_14px_34px_-10px_rgba(15,23,42,0.09)] ring-1 ring-slate-900/[0.05] backdrop-blur-xl"
     >
-      <div className="flex items-center gap-3 border-b border-slate-100/90 bg-gradient-to-r from-amber-50/85 via-amber-50/40 to-white/80 px-4 py-2.5 sm:px-5">
+      <div className="flex items-center gap-2.5 border-b border-slate-100/90 bg-gradient-to-r from-amber-50/85 via-amber-50/40 to-white/80 px-3.5 py-2.5 sm:gap-3 sm:px-5">
         <motion.div
           animate={
             prefersReducedMotion
@@ -454,7 +452,7 @@ function GuidelinesCard({ prefersReducedMotion }) {
           <h2 className="text-sm font-bold tracking-tight text-slate-900">
             Attention!
           </h2>
-          <p className="text-[11px] font-medium text-amber-800/90">
+          <p className="truncate text-[11px] font-medium text-amber-800/90">
             Important login instructions for portal users
           </p>
         </div>
@@ -464,7 +462,7 @@ function GuidelinesCard({ prefersReducedMotion }) {
         </span>
       </div>
 
-      <ol className="divide-y divide-slate-100/80 px-4 py-0.5 sm:px-5">
+      <ol className="divide-y divide-slate-100/80 px-3.5 py-0.5 sm:px-5">
         {LOGIN_GUIDELINES.map((item, index) => (
           <motion.li
             key={item.id}
@@ -475,12 +473,12 @@ function GuidelinesCard({ prefersReducedMotion }) {
               delay: 0.22 + index * 0.08,
               ease: EASE_OUT_EXPO,
             }}
-            className="flex items-start gap-3 py-2 transition-transform duration-200 hover:translate-x-1 xl:py-2.5"
+            className="flex items-start gap-2.5 py-2.5 transition-transform duration-200 sm:gap-3 md:py-2 md:hover:translate-x-1 xl:py-2.5"
           >
             <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-blue-50 text-[11px] font-bold text-blue-700 ring-1 ring-blue-100">
               {item.id}
             </span>
-            <p className="min-w-0 text-[12px] leading-snug text-slate-600 xl:text-[12.5px] xl:leading-relaxed">
+            <p className="min-w-0 text-[12.5px] leading-relaxed text-slate-600 md:text-[12px] md:leading-snug xl:text-[12.5px] xl:leading-relaxed">
               {item.content}
             </p>
           </motion.li>
@@ -501,7 +499,7 @@ function PaymentGuideCard({ prefersReducedMotion }) {
       href={PAYMENT_GUIDE_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="group relative flex items-center gap-3.5 overflow-hidden rounded-2xl border border-white/90 bg-white/75 p-3 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_12px_30px_-10px_rgba(37,99,235,0.16)] ring-1 ring-slate-900/[0.05] backdrop-blur-xl transition-colors duration-300 hover:border-blue-300/80 hover:bg-white/95 hover:shadow-[0_16px_36px_-10px_rgba(37,99,235,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/40 xl:p-3.5"
+      className="group relative flex items-center gap-3 overflow-hidden rounded-2xl border border-white/90 bg-white/80 p-3.5 shadow-[0_1px_2px_rgba(15,23,42,0.03),0_12px_30px_-10px_rgba(37,99,235,0.16)] ring-1 ring-slate-900/[0.05] backdrop-blur-xl transition-colors duration-300 hover:border-blue-300/80 hover:bg-white/95 hover:shadow-[0_16px_36px_-10px_rgba(37,99,235,0.25)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/40 md:p-3 xl:p-3.5"
     >
       <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-600/25 transition-transform duration-300 group-hover:scale-105">
         {!prefersReducedMotion && (
@@ -520,7 +518,7 @@ function PaymentGuideCard({ prefersReducedMotion }) {
       </div>
 
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <h3 className="text-[13.5px] font-bold tracking-tight text-slate-900">
             Online Payment Guide
           </h3>
@@ -529,7 +527,7 @@ function PaymentGuideCard({ prefersReducedMotion }) {
           </span>
         </div>
 
-        <p className="mt-0.5 text-[11.5px] leading-snug text-slate-500">
+        <p className="mt-0.5 text-[12px] leading-snug text-slate-500 md:text-[11.5px]">
           Click here to watch the step-by-step online payment tutorial.
         </p>
       </div>
@@ -636,7 +634,7 @@ function SuccessView({ username, loginTime, onSignOut, prefersReducedMotion }) {
         whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
         type="button"
         onClick={onSignOut}
-        className="mt-5 inline-flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+        className="mt-5 inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white text-sm font-semibold text-slate-700 shadow-2xs transition-colors hover:border-slate-300 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:h-10"
       >
         <LogOut size={16} />
         Sign out &amp; return
@@ -672,8 +670,8 @@ export default function App() {
     };
   }, []);
 
-  const handleMouseMove = (e) => {
-    if (prefersReducedMotion) return;
+  const handlePointerMove = (e) => {
+    if (prefersReducedMotion || e.pointerType !== "mouse") return;
     mouseX.set(e.clientX);
     mouseY.set(e.clientY);
   };
@@ -747,8 +745,8 @@ export default function App() {
 
   return (
     <div
-      onMouseMove={handleMouseMove}
-      className="relative flex min-h-dvh w-full flex-col bg-[#F1F5FC] text-slate-900 lg:h-dvh lg:overflow-hidden"
+      onPointerMove={handlePointerMove}
+      className="relative flex min-h-dvh w-full flex-col bg-[#F1F5FC] text-slate-900 [@media(min-width:768px)_and_(min-height:600px)]:h-dvh [@media(min-width:768px)_and_(min-height:600px)]:overflow-hidden"
     >
       <BackgroundBackdrop
         smoothX={smoothX}
@@ -758,39 +756,33 @@ export default function App() {
 
       <PortalHeader prefersReducedMotion={prefersReducedMotion} />
 
-      {/* MAIN WORKSPACE */}
-      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-center px-4 py-4 sm:px-6 lg:min-h-0 lg:px-10 lg:py-3">
-        <div className="grid w-full grid-cols-1 items-center gap-5 lg:grid-cols-[minmax(0,1.12fr)_minmax(360px,425px)] lg:gap-8 xl:gap-12">
-          {/* LEFT SECTION: UNIVERSITY IDENTITY & GUIDANCE */}
-          <section className="flex min-w-0 flex-col gap-3 sm:gap-3.5 xl:gap-4">
-            {/* UNIVERSITY LOCKUP */}
+      {/* MAIN WORKSPACE: MOBILE STACKS (LOGO -> SIGN IN -> GUIDES), TABLET/DESKTOP 2-COL */}
+      <main className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 items-start px-3.5 py-4 sm:px-6 sm:py-5 md:items-center md:py-3 lg:min-h-0 lg:px-10">
+        <div className="grid w-full grid-cols-1 items-start gap-4 md:grid-cols-[minmax(0,1.08fr)_minmax(320px,0.92fr)] md:gap-x-6 md:gap-y-3.5 lg:grid-cols-[minmax(0,1.12fr)_minmax(365px,425px)] lg:gap-x-10 lg:gap-y-3.5 xl:gap-x-12 xl:gap-y-4">
+          {/* UNIVERSITY LOCKUP (ROW 1 LEFT ON MD+, TOP ON MOBILE) */}
+          <motion.div
+            initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.48, delay: 0.05, ease: EASE_OUT_EXPO }}
+            className="flex min-w-0 flex-col items-center text-center md:col-start-1 md:row-start-1 md:items-start md:self-end md:text-left"
+          >
             <motion.div
-              initial={prefersReducedMotion ? undefined : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.48, delay: 0.05, ease: EASE_OUT_EXPO }}
-              className="flex flex-col items-center text-center lg:items-start lg:text-left"
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
+              transition={{ type: "spring", stiffness: 320, damping: 20 }}
             >
-              <motion.div
-                whileHover={prefersReducedMotion ? undefined : { scale: 1.02 }}
-                transition={{ type: "spring", stiffness: 320, damping: 20 }}
-              >
-                <Logo
-                  type="shoolini"
-                  alt="Shoolini University"
-                  className="h-[58px] w-auto max-w-[230px] sm:h-[68px] lg:h-[66px] lg:max-w-[260px] xl:h-[78px] xl:max-w-[295px]"
-                />
-              </motion.div>
-              <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500 xl:text-[13px]">
-                Unified campus portal for academic records, student services,
-                and online fee management.
-              </p>
+              <Logo
+                type="shoolini"
+                alt="Shoolini University"
+                className="h-[54px] w-auto max-w-[215px] sm:h-[64px] sm:max-w-[250px] md:h-[60px] lg:h-[66px] lg:max-w-[260px] xl:h-[78px] xl:max-w-[295px]"
+              />
             </motion.div>
+            <p className="mt-1.5 max-w-xl text-xs leading-relaxed text-slate-500 xl:text-[13px]">
+              Unified campus portal for academic records, student services, and
+              online fee management.
+            </p>
+          </motion.div>
 
-            <GuidelinesCard prefersReducedMotion={prefersReducedMotion} />
-            <PaymentGuideCard prefersReducedMotion={prefersReducedMotion} />
-          </section>
-
-          {/* RIGHT SECTION: AUTHENTICATION CARD */}
+          {/* AUTHENTICATION CARD (2ND ON MOBILE FOR INSTANT ACCESS, RIGHT COL ON MD+) */}
           <motion.section
             initial={
               prefersReducedMotion
@@ -799,7 +791,7 @@ export default function App() {
             }
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.55, delay: 0.14, ease: EASE_OUT_EXPO }}
-            className="relative mx-auto w-full max-w-[425px]"
+            className="relative mx-auto w-full max-w-[440px] md:col-start-2 md:row-start-1 md:row-span-2 md:max-w-[390px] md:self-center lg:max-w-[425px]"
           >
             {/* SOFT BREATHING CARD AURA */}
             {!prefersReducedMotion && (
@@ -818,7 +810,7 @@ export default function App() {
               />
             )}
 
-            <div className="relative overflow-hidden rounded-3xl border border-white/95 bg-white/80 p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.85)_inset,0_24px_60px_-15px_rgba(30,58,138,0.18)] ring-1 ring-slate-900/[0.06] backdrop-blur-xl sm:p-6 xl:p-7">
+            <div className="relative overflow-hidden rounded-3xl border border-white/95 bg-white/85 p-5 shadow-[0_0_0_1px_rgba(255,255,255,0.85)_inset,0_24px_60px_-15px_rgba(30,58,138,0.18)] ring-1 ring-slate-900/[0.06] backdrop-blur-xl sm:p-6 md:p-5 lg:p-6 xl:p-7">
               {/* FLOWING GRADIENT TOP RIBBON */}
               <motion.div
                 aria-hidden="true"
@@ -871,12 +863,12 @@ export default function App() {
                     {/* FORM */}
                     <form
                       onSubmit={handleLogin}
-                      className="space-y-3 xl:space-y-3.5"
+                      className="space-y-3.5 md:space-y-3 xl:space-y-3.5"
                       noValidate
                     >
                       {/* USERNAME */}
                       <div>
-                        <div className="mb-1 flex items-center justify-between">
+                        <div className="mb-1 flex items-center justify-between gap-2">
                           <label
                             htmlFor="username"
                             className="text-[12.5px] font-semibold text-slate-700 xl:text-[13px]"
@@ -884,6 +876,7 @@ export default function App() {
                             Username
                           </label>
                           <span className="text-[11px] text-slate-400">
+                            Enrolment No.
                           </span>
                         </div>
 
@@ -899,14 +892,14 @@ export default function App() {
                             onChange={handleUsernameChange}
                             placeholder="Enter your username"
                             autoComplete="username"
-                            className="h-10 w-full rounded-xl border border-slate-200/90 bg-slate-50/75 pl-10 pr-4 text-sm font-medium text-slate-900 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 xl:h-[42px]"
+                            className="h-11 w-full rounded-xl border border-slate-200/90 bg-slate-50/75 pl-10 pr-4 text-[16px] font-medium text-slate-900 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:text-sm md:h-10 xl:h-[42px]"
                           />
                         </div>
                       </div>
 
                       {/* PASSWORD */}
                       <div>
-                        <div className="mb-1 flex items-center justify-between">
+                        <div className="mb-1 flex items-center justify-between gap-2">
                           <label
                             htmlFor="password"
                             className="text-[12.5px] font-semibold text-slate-700 xl:text-[13px]"
@@ -934,12 +927,12 @@ export default function App() {
                             onKeyUp={handlePasswordKeyEvent}
                             placeholder="Enter your password"
                             autoComplete="current-password"
-                            className="h-10 w-full rounded-xl border border-slate-200/90 bg-slate-50/75 pl-10 pr-11 text-sm font-medium text-slate-900 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 xl:h-[42px]"
+                            className="h-11 w-full rounded-xl border border-slate-200/90 bg-slate-50/75 pl-10 pr-11 text-[16px] font-medium text-slate-900 outline-none transition-all placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-600 focus:bg-white focus:ring-4 focus:ring-blue-600/10 sm:text-sm md:h-10 xl:h-[42px]"
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword((prev) => !prev)}
-                            className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                            className="absolute right-1.5 top-1/2 -translate-y-1/2 rounded-lg p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:right-2 md:p-1.5"
                             aria-label={
                               showPassword ? "Hide password" : "Show password"
                             }
@@ -954,8 +947,8 @@ export default function App() {
                       </div>
 
                       {/* REMEMBER ME + FORGOT PASSWORD */}
-                      <div className="flex items-center justify-between gap-2 pt-0.5">
-                        <label className="group flex cursor-pointer items-center gap-2 text-xs font-medium text-slate-600 select-none">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+                        <label className="group flex cursor-pointer items-center gap-2 py-1 text-xs font-medium text-slate-600 select-none md:py-0">
                           <span className="relative flex h-4 w-4 items-center justify-center">
                             <input
                               type="checkbox"
@@ -980,7 +973,7 @@ export default function App() {
                           href={FORGOT_PASSWORD_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="text-xs font-semibold text-blue-600 transition-colors hover:text-indigo-700 hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30"
+                          className="py-1 text-xs font-semibold text-blue-600 transition-colors hover:text-indigo-700 hover:underline focus-visible:rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/30 md:py-0"
                         >
                           Forgot Password?
                         </a>
@@ -1012,7 +1005,7 @@ export default function App() {
                         whileTap={prefersReducedMotion ? undefined : { scale: 0.985 }}
                         type="submit"
                         disabled={loading}
-                        className="group relative flex h-10 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-6px_rgba(37,99,235,0.45)] transition-all hover:brightness-105 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_28px_-6px_rgba(37,99,235,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 xl:h-[44px]"
+                        className="group relative flex h-11 w-full items-center justify-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.22),0_10px_24px_-6px_rgba(37,99,235,0.45)] transition-all hover:brightness-105 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_14px_28px_-6px_rgba(37,99,235,0.52)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600/50 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70 md:h-10 xl:h-[44px]"
                       >
                         <span
                           aria-hidden="true"
@@ -1058,12 +1051,18 @@ export default function App() {
               Protected Portal Access
             </div>
           </motion.section>
+
+          {/* GUIDELINES + PAYMENT GUIDE (3RD ON MOBILE, ROW 2 LEFT ON MD+) */}
+          <div className="flex min-w-0 flex-col gap-3.5 md:col-start-1 md:row-start-2 md:self-start md:gap-3 xl:gap-4">
+            <GuidelinesCard prefersReducedMotion={prefersReducedMotion} />
+            <PaymentGuideCard prefersReducedMotion={prefersReducedMotion} />
+          </div>
         </div>
       </main>
 
       {/* FOOTER */}
       <footer className="relative z-10 shrink-0 border-t border-white/80 bg-white/65 backdrop-blur-md">
-        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-1 px-4 py-2 text-[11px] text-slate-400 sm:flex-row sm:px-6 lg:h-9 lg:px-10 lg:py-0">
+        <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-1 px-4 py-2.5 text-[11px] text-slate-400 sm:flex-row sm:px-6 md:h-9 md:py-0 lg:px-10">
           <p>© {CURRENT_YEAR} ELOGISOL. All rights reserved.</p>
           <p className="flex items-center gap-1.5">
             <ShieldCheck size={12} />
