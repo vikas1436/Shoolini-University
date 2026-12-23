@@ -264,7 +264,7 @@ export default function OfflineReceiptPage() {
             <div className="flex justify-between gap-2">
               <span className="text-blue-200/80">Collected By</span>
               <span className="font-medium">
-                {auth?.displayName || "Kundan Singh"}
+                {auth?.displayName || "Demo User"}
               </span>
             </div>
           </div>

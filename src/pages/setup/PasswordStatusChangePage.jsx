@@ -2,7 +2,7 @@ import { KeyRound } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "PSC-01", userId: "kundan.singh", fullName: "Kundan Singh", role: "Accounts Administrator", lastReset: "2026-12-01", accountState: "Unlocked", status: "Active" },
+  { id: "PSC-01", userId: "demo.user", fullName: "Demo User", role: "Accounts Administrator", lastReset: "2026-12-01", accountState: "Unlocked", status: "Active" },
   { id: "PSC-02", userId: "GF/2024/0001", fullName: "Aarav Sharma", role: "Student Portal", lastReset: "2026-08-19", accountState: "Unlocked", status: "Active" },
   { id: "PSC-03", userId: "GF/2024/0512", fullName: "Mehak Kapoor", role: "Student Portal", lastReset: "2026-08-18", accountState: "Left Out Locked", status: "Pending" },
 ];

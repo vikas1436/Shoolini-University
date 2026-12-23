@@ -5,7 +5,7 @@ import StatusBadge from "../../components/StatusBadge";
 import { formatINR } from "../../data/portalData";
 
 const ROWS = [
-  { id: "PCR-01", receiptNo: "ELP-2026-4810", date: "2026-12-22", enrolmentNo: "GF/2023/0118", studentName: "Rohan Verma", changeType: "Cheque Ref Updated", amount: 62000, updatedBy: "Kundan Singh", status: "Cleared" },
+  { id: "PCR-01", receiptNo: "ELP-2026-4810", date: "2026-12-22", enrolmentNo: "GF/2023/0118", studentName: "Rohan Verma", changeType: "Cheque Ref Updated", amount: 62000, updatedBy: "Demo User", status: "Cleared" },
   { id: "PCR-02", receiptNo: "ELP-2026-4809", date: "2026-12-22", enrolmentNo: "GF/2025/0089", studentName: "Ananya Chauhan", changeType: "Fee Head Split", amount: 16000, updatedBy: "Accounts Desk", status: "Cleared" },
 ];
 

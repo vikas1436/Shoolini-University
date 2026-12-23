@@ -2,8 +2,8 @@ import { UploadCloud } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "UP-101", batchId: "STU-IMP-2026-09", fileName: "Fresh_Admissions_2026_BatchA.xlsx", totalRows: 240, validRows: 238, uploadedBy: "Kundan Singh", status: "Completed" },
-  { id: "UP-102", batchId: "STU-IMP-2026-08", fileName: "Lateral_Entry_Engineering.xlsx", totalRows: 45, validRows: 45, uploadedBy: "Kundan Singh", status: "Completed" },
+  { id: "UP-101", batchId: "STU-IMP-2026-09", fileName: "Fresh_Admissions_2026_BatchA.xlsx", totalRows: 240, validRows: 238, uploadedBy: "Demo User", status: "Completed" },
+  { id: "UP-102", batchId: "STU-IMP-2026-08", fileName: "Lateral_Entry_Engineering.xlsx", totalRows: 45, validRows: 45, uploadedBy: "Demo User", status: "Completed" },
   { id: "UP-103", batchId: "STU-IMP-2026-07", fileName: "PhD_Scholars_Autumn26.xlsx", totalRows: 28, validRows: 27, uploadedBy: "Accounts Desk", status: "Pending" },
 ];
 
@@ -31,7 +31,7 @@ export default function StudentMasterUploadPage() {
         { key: "fileName", label: "File Name", placeholder: "New_Batch_2026.xlsx" },
         { key: "totalRows", label: "Row Count", type: "number", defaultValue: "50" },
         { key: "validRows", label: "Validated Rows", type: "number", defaultValue: "50" },
-        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Kundan Singh" },
+        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Demo User" },
       ]}
     />
   );

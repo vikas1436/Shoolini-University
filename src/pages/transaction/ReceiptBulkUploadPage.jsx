@@ -2,7 +2,7 @@ import { UploadCloud } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "RBU-01", batchId: "REC-BULK-2026-19", fileName: "SBI_NEFT_Recon_22Dec.csv", receiptCount: 48, totalAmount: "INR 18,45,000", uploadedBy: "Kundan Singh", status: "Completed" },
+  { id: "RBU-01", batchId: "REC-BULK-2026-19", fileName: "SBI_NEFT_Recon_22Dec.csv", receiptCount: 48, totalAmount: "INR 18,45,000", uploadedBy: "Demo User", status: "Completed" },
   { id: "RBU-02", batchId: "REC-BULK-2026-18", fileName: "Counter_DD_Batch_20Dec.xlsx", receiptCount: 22, totalAmount: "INR 7,90,000", uploadedBy: "Accounts Desk", status: "Completed" },
 ];
 
@@ -30,7 +30,7 @@ export default function ReceiptBulkUploadPage() {
         { key: "fileName", label: "Spreadsheet File", placeholder: "HDFC_Challan_23Dec.xlsx" },
         { key: "receiptCount", label: "Receipt Count", type: "number", defaultValue: "30" },
         { key: "totalAmount", label: "Total Amount", defaultValue: "INR 9,60,000" },
-        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Kundan Singh" },
+        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Demo User" },
       ]}
     />
   );

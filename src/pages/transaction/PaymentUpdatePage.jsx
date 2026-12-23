@@ -2,7 +2,7 @@ import { FileEdit } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "PU-01", receiptNo: "ELP-2026-4810", enrolmentNo: "GF/2023/0118", studentName: "Rohan Verma", fieldChanged: "Instrument Ref Updated", newValue: "CHQ-412098 (HDFC)", updatedBy: "Kundan Singh", status: "Completed" },
+  { id: "PU-01", receiptNo: "ELP-2026-4810", enrolmentNo: "GF/2023/0118", studentName: "Rohan Verma", fieldChanged: "Instrument Ref Updated", newValue: "CHQ-412098 (HDFC)", updatedBy: "Demo User", status: "Completed" },
   { id: "PU-02", receiptNo: "ELP-2026-4809", enrolmentNo: "GF/2025/0089", studentName: "Ananya Chauhan", fieldChanged: "Fee Head Re-tagged", newValue: "Exam & Lab Fee", updatedBy: "Accounts Desk", status: "Completed" },
 ];
 
@@ -31,7 +31,7 @@ export default function PaymentUpdatePage() {
         { key: "studentName", label: "Student Name", placeholder: "Student Name" },
         { key: "fieldChanged", label: "Field Modified", defaultValue: "Instrument Ref Updated" },
         { key: "newValue", label: "New Value", placeholder: "Updated reference or date" },
-        { key: "updatedBy", label: "Modified By", defaultValue: "Kundan Singh" },
+        { key: "updatedBy", label: "Modified By", defaultValue: "Demo User" },
       ]}
     />
   );

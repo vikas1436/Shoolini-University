@@ -2,7 +2,7 @@ import { FileSpreadsheet } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "CMU-01", batchId: "CRS-2026-03", fileName: "All_UG_PG_Courses_2026.xlsx", coursesImported: 38, errors: 0, uploadedBy: "Kundan Singh", status: "Completed" },
+  { id: "CMU-01", batchId: "CRS-2026-03", fileName: "All_UG_PG_Courses_2026.xlsx", coursesImported: 38, errors: 0, uploadedBy: "Demo User", status: "Completed" },
   { id: "CMU-02", batchId: "CRS-2026-01", fileName: "Doctoral_Programs_Rev2.xlsx", coursesImported: 14, errors: 0, uploadedBy: "Registrar Desk", status: "Completed" },
 ];
 
@@ -30,7 +30,7 @@ export default function CourseMasterUploadPage() {
         { key: "fileName", label: "File Name", placeholder: "New_Courses_2026.xlsx" },
         { key: "coursesImported", label: "Courses Imported", type: "number", defaultValue: "10" },
         { key: "errors", label: "Errors", type: "number", defaultValue: "0" },
-        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Kundan Singh" },
+        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Demo User" },
       ]}
     />
   );

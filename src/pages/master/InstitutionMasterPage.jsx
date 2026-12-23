@@ -99,7 +99,7 @@ const INITIAL_INSTITUTIONS = [
     uom: "SEM - Semester",
     pan: "AAATS4821K",
     gstin: "02AAATS4821K1Z5",
-    contactPerson: "Kundan Singh",
+    contactPerson: "Demo User",
     contactNo: "9816244012",
     email: "accounts@shooliniuniversity.com",
     country: "India",

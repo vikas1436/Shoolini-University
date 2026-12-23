@@ -337,7 +337,7 @@ export const INITIAL_RECEIPTS = [
     mode: "Demand Draft",
     reference: "DD-782410 (SBI)",
     amount: 45000,
-    collectedBy: "Kundan Singh",
+    collectedBy: "Demo User",
     status: "Cleared",
   },
   {
@@ -350,7 +350,7 @@ export const INITIAL_RECEIPTS = [
     mode: "NEFT / Challan",
     reference: "UTR-902188421",
     amount: 38000,
-    collectedBy: "Kundan Singh",
+    collectedBy: "Demo User",
     status: "Cleared",
   },
   {
@@ -363,7 +363,7 @@ export const INITIAL_RECEIPTS = [
     mode: "Cheque",
     reference: "CHQ-412098 (HDFC)",
     amount: 62000,
-    collectedBy: "Kundan Singh",
+    collectedBy: "Demo User",
     status: "Pending Clearing",
   },
   {
@@ -389,7 +389,7 @@ export const INITIAL_RECEIPTS = [
     mode: "Demand Draft",
     reference: "DD-553019 (PNB)",
     amount: 34000,
-    collectedBy: "Kundan Singh",
+    collectedBy: "Demo User",
     status: "Cleared",
   },
   {
@@ -402,7 +402,7 @@ export const INITIAL_RECEIPTS = [
     mode: "NEFT / Challan",
     reference: "UTR-773190552",
     amount: 25000,
-    collectedBy: "Kundan Singh",
+    collectedBy: "Demo User",
     status: "Cleared",
   },
 ];

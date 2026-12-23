@@ -4,8 +4,8 @@ import ReportView from "../../components/ReportView";
 import StatusBadge from "../../components/StatusBadge";
 
 const ROWS = [
-  { id: "RSMU-01", batchId: "STU-IMP-2026-09", fileName: "Fresh_Admissions_2026_BatchA.xlsx", date: "2026-12-20", rowsTotal: 240, rowsSuccess: 238, uploadedBy: "Kundan Singh", status: "Completed" },
-  { id: "RSMU-02", batchId: "STU-IMP-2026-08", fileName: "Lateral_Entry_Engineering.xlsx", date: "2026-12-16", rowsTotal: 45, rowsSuccess: 45, uploadedBy: "Kundan Singh", status: "Completed" },
+  { id: "RSMU-01", batchId: "STU-IMP-2026-09", fileName: "Fresh_Admissions_2026_BatchA.xlsx", date: "2026-12-20", rowsTotal: 240, rowsSuccess: 238, uploadedBy: "Demo User", status: "Completed" },
+  { id: "RSMU-02", batchId: "STU-IMP-2026-08", fileName: "Lateral_Entry_Engineering.xlsx", date: "2026-12-16", rowsTotal: 45, rowsSuccess: 45, uploadedBy: "Demo User", status: "Completed" },
   { id: "RSMU-03", batchId: "STU-IMP-2026-07", fileName: "PhD_Scholars_Autumn26.xlsx", date: "2026-12-12", rowsTotal: 28, rowsSuccess: 27, uploadedBy: "Accounts Desk", status: "Pending" },
 ];
 

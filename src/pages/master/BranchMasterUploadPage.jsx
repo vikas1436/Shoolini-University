@@ -2,7 +2,7 @@ import { FileSpreadsheet } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "BMU-01", batchId: "BRN-2026-02", fileName: "Engineering_Specializations.xlsx", branchesImported: 24, errors: 0, uploadedBy: "Kundan Singh", status: "Completed" },
+  { id: "BMU-01", batchId: "BRN-2026-02", fileName: "Engineering_Specializations.xlsx", branchesImported: 24, errors: 0, uploadedBy: "Demo User", status: "Completed" },
   { id: "BMU-02", batchId: "BRN-2026-01", fileName: "MBA_Elective_Branches.xlsx", branchesImported: 9, errors: 0, uploadedBy: "Admin Desk", status: "Completed" },
 ];
 
@@ -30,7 +30,7 @@ export default function BranchMasterUploadPage() {
         { key: "fileName", label: "File Name", placeholder: "Branches_Rev3.xlsx" },
         { key: "branchesImported", label: "Branches Imported", type: "number", defaultValue: "12" },
         { key: "errors", label: "Errors", type: "number", defaultValue: "0" },
-        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Kundan Singh" },
+        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Demo User" },
       ]}
     />
   );

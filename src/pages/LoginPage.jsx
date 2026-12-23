@@ -750,12 +750,12 @@ export default function LoginPage() {
 
       signIn({
         username: DEMO_USERNAME,
-        displayName: "Kundan Singh",
+        displayName: "Demo User",
         role: "Accounts Administrator",
         loginAt: now.toISOString(),
       });
 
-      toast.success("Welcome back, Kundan Singh!");
+      toast.success("Welcome back, Demo User!");
       setLoading(false);
       navigate("/home", { replace: true });
     }, 800);

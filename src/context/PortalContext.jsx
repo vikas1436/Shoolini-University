@@ -4,9 +4,11 @@ import {
   INITIAL_RECEIPTS,
   INITIAL_STUDENTS,
 } from "../data/portalData";
+import {
+  AUTH_STORAGE_KEY,
+  TOKEN_STORAGE_KEY,
+} from "../services/apiClient";
 import { PortalContext } from "./usePortal";
-
-const AUTH_STORAGE_KEY = "elogisol_auth";
 
 function readStoredAuth() {
   try {
@@ -17,7 +19,10 @@ function readStoredAuth() {
       return {
         isAuthenticated: true,
         username: parsed.username || "demo",
-        displayName: parsed.displayName || "Demo User",
+        displayName:
+          !parsed.displayName || parsed.displayName === "Kundan Singh"
+            ? "Demo User"
+            : parsed.displayName,
         role: parsed.role || "Accounts Administrator",
         loginAt: parsed.loginAt || "",
       };
@@ -44,11 +49,15 @@ export function PortalProvider({ children }) {
     };
 
     localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
+    if (payload.token) {
+      localStorage.setItem(TOKEN_STORAGE_KEY, payload.token);
+    }
     setAuth(session);
   };
 
   const signOut = () => {
     localStorage.removeItem(AUTH_STORAGE_KEY);
+    localStorage.removeItem(TOKEN_STORAGE_KEY);
     setAuth(null);
   };
 

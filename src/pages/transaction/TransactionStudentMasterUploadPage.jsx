@@ -2,7 +2,7 @@ import { UploadCloud } from "lucide-react";
 import ErpModuleView from "../../components/ErpModuleView";
 
 const INITIAL_ROWS = [
-  { id: "TSU-01", batchId: "TXN-STU-UP-14", fileName: "FeePlan_Assignment_Sem4.xlsx", recordsProcessed: 165, syncedToLedger: 165, uploadedBy: "Kundan Singh", status: "Completed" },
+  { id: "TSU-01", batchId: "TXN-STU-UP-14", fileName: "FeePlan_Assignment_Sem4.xlsx", recordsProcessed: 165, syncedToLedger: 165, uploadedBy: "Demo User", status: "Completed" },
   { id: "TSU-02", batchId: "TXN-STU-UP-13", fileName: "Hostel_Transport_Flags.xlsx", recordsProcessed: 92, syncedToLedger: 92, uploadedBy: "Accounts Desk", status: "Completed" },
 ];
 
@@ -30,7 +30,7 @@ export default function TransactionStudentMasterUploadPage() {
         { key: "fileName", label: "Billing File", placeholder: "Student_FeePlan_Update.xlsx" },
         { key: "recordsProcessed", label: "Processed Count", type: "number", defaultValue: "50" },
         { key: "syncedToLedger", label: "Synced Count", type: "number", defaultValue: "50" },
-        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Kundan Singh" },
+        { key: "uploadedBy", label: "Uploaded By", defaultValue: "Demo User" },
       ]}
     />
   );

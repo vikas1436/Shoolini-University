@@ -99,7 +99,7 @@ export default function SettingsPage() {
         <div className="flex items-center justify-between rounded-xl border border-blue-100 bg-blue-50/60 px-4 py-3 text-xs text-slate-600">
           <span className="flex items-center gap-2 font-semibold text-blue-800">
             <ShieldCheck size={16} />
-            Signed in as {auth?.displayName || "Kundan Singh"} (@
+            Signed in as {auth?.displayName || "Demo User"} (@
             {auth?.username || "demo"})
           </span>
           <span className="text-[11px] text-slate-500">Session Active</span>
