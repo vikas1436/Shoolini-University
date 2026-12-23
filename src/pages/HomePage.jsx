@@ -100,9 +100,9 @@ export default function HomePage() {
           <span className="rounded-full border border-slate-200/80 bg-white/90 px-3 py-1 text-slate-600 shadow-2xs">
             {students.length} Students • {formatINR(totalCollected)} Collected
           </span>
-          <span className="inline-flex items-center gap-1 rounded-full border border-blue-200/80 bg-blue-50/90 px-3 py-1 text-blue-700 shadow-2xs">
+          <span className="hidden items-center gap-1 rounded-full border border-blue-200/80 bg-blue-50/90 px-3 py-1 text-blue-700 shadow-2xs sm:inline-flex">
             <LayoutGrid size={12} />
-            {TOTAL_MENU_MODULES} Total ERP Modules
+            {TOTAL_MENU_MODULES} ERP Modules
           </span>
         </motion.div>
       </div>

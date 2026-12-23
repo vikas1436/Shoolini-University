@@ -284,11 +284,11 @@ function SidebarTree({
           <div className="flex items-center gap-2">
             <LayoutGrid size={14} className="text-amber-300" />
             <span className="text-[11px] font-bold tracking-wide">
-              ERP Modules
+              ERP Directory
             </span>
           </div>
-          <span className="rounded-full bg-orange-500 px-2 py-0.5 text-[10.5px] font-extrabold text-white shadow-xs">
-            Total: {TOTAL_MENU_MODULES}
+          <span className="rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-bold text-amber-200">
+            {TOTAL_MENU_MODULES} Modules
           </span>
         </div>
 
@@ -586,14 +586,11 @@ export default function PortalLayout() {
             <button
               type="button"
               onClick={handleToggleSidebar}
-              aria-label="Toggle 6-Category ERP Modules Menu"
-              className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-2.5 text-xs font-bold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:px-3"
+              aria-label="Toggle ERP Modules Menu"
+              className="flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-2.5 text-xs font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:px-3"
             >
-              <MoreVertical size={17} />
-              <span className="hidden sm:inline">Modules</span>
-              <span className="rounded-full bg-orange-500 px-1.5 py-0.5 text-[10px] font-extrabold text-white">
-                {TOTAL_MENU_MODULES}
-              </span>
+              <MoreVertical size={16} />
+              <span>Menu</span>
             </button>
           </div>
 
@@ -601,17 +598,17 @@ export default function PortalLayout() {
           <div className="hidden items-center md:flex">
             <motion.button
               type="button"
-              whileHover={prefersReducedMotion ? undefined : { y: -1, scale: 1.02 }}
+              whileHover={prefersReducedMotion ? undefined : { y: -1, scale: 1.01 }}
               whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
               onClick={handleMyShoolini}
-              className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-orange-500 to-amber-500 px-4 py-2 text-xs font-bold text-white shadow-[0_6px_20px_-4px_rgba(249,115,22,0.65)] ring-1 ring-white/25 transition-all hover:brightness-105 lg:text-[13px]"
+              className="group relative inline-flex h-9 items-center gap-2 overflow-hidden rounded-xl bg-gradient-to-r from-orange-500 via-orange-500 to-amber-500 px-3.5 text-xs font-bold text-white shadow-[0_6px_18px_-6px_rgba(249,115,22,0.65)] ring-1 ring-white/25 transition-all hover:brightness-105"
             >
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-y-0 -left-full w-1/2 skew-x-[-20deg] bg-gradient-to-r from-transparent via-white/30 to-transparent transition-all duration-700 group-hover:left-[150%]"
               />
               <ArrowLeft
-                size={14}
+                size={13}
                 className="transition-transform group-hover:-translate-x-0.5"
               />
               Go back to myShoolini
@@ -692,7 +689,7 @@ export default function PortalLayout() {
                   <User size={15} />
                 </span>
                 <span className="hidden max-w-[120px] truncate sm:inline">
-                  {auth?.displayName || "Kundan Singh"}
+                  {auth?.displayName || "Demo User"}
                 </span>
                 <ChevronDown
                   size={13}
@@ -713,7 +710,7 @@ export default function PortalLayout() {
                   >
                     <div className="rounded-xl bg-slate-50 px-3 py-2.5">
                       <p className="text-xs font-bold text-slate-900">
-                        {auth?.displayName || "Kundan Singh"}
+                        {auth?.displayName || "Demo User"}
                       </p>
                       <p className="text-[11px] text-slate-500">
                         {auth?.role || "Accounts Administrator"} • @
@@ -853,7 +850,7 @@ export default function PortalLayout() {
                   </button>
                 </div>
 
-                {/* Mobile quick campus switcher & back CTA */}
+                {/* Mobile quick campus switcher & subtle back link */}
                 <div className="space-y-2 border-b border-slate-100 px-3 pb-3">
                   <button
                     type="button"
@@ -861,15 +858,15 @@ export default function PortalLayout() {
                       setMobileMenuOpen(false);
                       handleMyShoolini();
                     }}
-                    className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-3 text-xs font-bold text-white shadow-sm"
+                    className="flex h-8 w-full items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-2.5 text-[11.5px] font-semibold text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50/60 hover:text-blue-700"
                   >
-                    <ArrowLeft size={14} />
-                    Go back to myShoolini
+                    <ArrowLeft size={13} />
+                    Back to myShoolini
                   </button>
 
                   <div className="sm:hidden">
                     <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                      Active Campus
+                      Campus
                     </label>
                     <select
                       value={campus}
@@ -877,7 +874,7 @@ export default function PortalLayout() {
                         setCampus(e.target.value);
                         toast.success(`Switched to ${e.target.value}`);
                       }}
-                      className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800 outline-none focus:border-blue-600"
+                      className="h-8.5 w-full rounded-lg border border-slate-200 bg-white px-2.5 text-[11.5px] font-semibold text-slate-800 outline-none focus:border-blue-600"
                     >
                       {CAMPUSES.map((item) => (
                         <option key={item} value={item}>

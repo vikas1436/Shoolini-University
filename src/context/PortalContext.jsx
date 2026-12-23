@@ -17,7 +17,7 @@ function readStoredAuth() {
       return {
         isAuthenticated: true,
         username: parsed.username || "demo",
-        displayName: parsed.displayName || "Kundan Singh",
+        displayName: parsed.displayName || "Demo User",
         role: parsed.role || "Accounts Administrator",
         loginAt: parsed.loginAt || "",
       };
@@ -38,7 +38,7 @@ export function PortalProvider({ children }) {
     const session = {
       isAuthenticated: true,
       username: payload.username,
-      displayName: payload.displayName || "Kundan Singh",
+      displayName: payload.displayName || "Demo User",
       role: payload.role || "Accounts Administrator",
       loginAt: payload.loginAt,
     };
@@ -68,7 +68,7 @@ export function PortalProvider({ children }) {
       mode: paymentInput.mode,
       reference: paymentInput.reference,
       amount: amountNum,
-      collectedBy: auth?.displayName || "Kundan Singh",
+      collectedBy: auth?.displayName || "Demo User",
       status: paymentInput.mode === "Cheque" ? "Pending Clearing" : "Cleared",
     };
 
