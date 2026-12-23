@@ -38,6 +38,15 @@ import { CAMPUSES, ROUTE_TITLES } from "../data/portalData";
 const EASE_OUT_EXPO = [0.22, 1, 0.36, 1];
 const CURRENT_YEAR = new Date().getFullYear();
 
+const RAIL_SHORT_LABELS = {
+  master: "Master",
+  transaction: "Txn",
+  hostel: "Hostel",
+  setup: "Setup",
+  transport: "Bus",
+  reports: "Reports",
+};
+
 const DASHBOARD_PARTICLES = [
   { id: "dp1", left: "8%", top: "18%", size: 7, color: "bg-orange-400/45 shadow-[0_0_12px_rgba(251,146,60,0.5)]", dy: -36, dx: 14, duration: 7.2, delay: 0 },
   { id: "dp2", left: "22%", top: "78%", size: 8, color: "bg-blue-500/40 shadow-[0_0_14px_rgba(59,130,246,0.45)]", dy: -42, dx: -12, duration: 8.1, delay: 0.7 },
@@ -483,7 +492,7 @@ export default function PortalLayout() {
     mouseY.set(e.clientY);
   };
 
-  const [sidebarExpanded, setSidebarExpanded] = useState(true);
+  const [sidebarExpanded, setSidebarExpanded] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [campusMenuOpen, setCampusMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
@@ -492,7 +501,7 @@ export default function PortalLayout() {
     const activeCat = MENU_CATEGORIES.find((cat) =>
       location.pathname.startsWith(cat.basePath)
     );
-    return activeCat?.id || "master";
+    return activeCat?.id || null;
   });
 
   const routeMeta = MENU_ROUTE_META[location.pathname];
@@ -534,7 +543,7 @@ export default function PortalLayout() {
   return (
     <div
       onPointerMove={handlePointerMove}
-      className="relative flex min-h-dvh w-full flex-col bg-gradient-to-br from-[#F0F4FC] via-[#F5F7FE] to-[#FFF7ED] text-slate-900"
+      className="relative flex min-h-dvh w-full flex-col overflow-x-clip bg-gradient-to-br from-[#F0F4FC] via-[#F5F7FE] to-[#FFF7ED] text-slate-900"
     >
       <DashboardBackdrop
         spotX={spotX}
@@ -568,7 +577,9 @@ export default function PortalLayout() {
               <span className="h-2 w-2 rounded-full bg-gradient-to-r from-orange-500 to-amber-500" />
               <span className="text-xs font-extrabold tracking-tight sm:text-sm">
                 eLOGiPay{" "}
-                <span className="font-semibold text-slate-500">System</span>
+                <span className="hidden font-semibold text-slate-500 sm:inline">
+                  System
+                </span>
               </span>
             </motion.button>
 
@@ -745,9 +756,9 @@ export default function PortalLayout() {
         {/* DESKTOP SIDEBAR */}
         <motion.aside
           initial={false}
-          animate={{ width: sidebarExpanded ? 296 : 68 }}
+          animate={{ width: sidebarExpanded ? 296 : 74 }}
           transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-          className="sticky top-16 hidden h-[calc(100dvh-4rem)] shrink-0 flex-col border-r border-slate-200/80 bg-white/85 pt-3 shadow-[4px_0_24px_-12px_rgba(15,23,42,0.08)] backdrop-blur-xl lg:flex"
+          className="sticky top-14 hidden h-[calc(100dvh-3.5rem)] shrink-0 flex-col border-r border-slate-200/80 bg-white/85 pt-3 shadow-[4px_0_24px_-12px_rgba(15,23,42,0.08)] backdrop-blur-xl sm:top-16 sm:h-[calc(100dvh-4rem)] lg:flex"
         >
           {sidebarExpanded ? (
             <SidebarTree
@@ -758,19 +769,23 @@ export default function PortalLayout() {
               onNavigateModule={(path) => navigate(path)}
             />
           ) : (
-            <div className="flex flex-1 flex-col items-center gap-1.5 px-2 pb-3">
+            <div className="flex flex-1 flex-col items-center gap-1.5 px-1.5 pb-3">
               <button
                 type="button"
                 onClick={() => setSidebarExpanded(true)}
-                title={`Expand Menu (${TOTAL_MENU_MODULES} Modules)`}
-                className="mb-1 flex h-9 w-full items-center justify-center rounded-xl bg-gradient-to-r from-[#0B2351] to-[#173B7E] text-[10.5px] font-extrabold text-white shadow-xs"
+                title={`Open All ERP Modules (${TOTAL_MENU_MODULES})`}
+                className="mb-1 flex h-12 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-gradient-to-br from-[#0B2351] to-[#173B7E] text-white shadow-sm transition-transform hover:scale-[1.03]"
               >
-                {TOTAL_MENU_MODULES}
+                <LayoutGrid size={16} className="text-amber-300" />
+                <span className="text-[9px] font-bold tracking-wide">
+                  Menu
+                </span>
               </button>
 
               {MENU_CATEGORIES.map((cat) => {
                 const Icon = cat.icon;
                 const active = location.pathname.startsWith(cat.basePath);
+                const shortLabel = RAIL_SHORT_LABELS[cat.id] || cat.label;
 
                 return (
                   <button
@@ -778,15 +793,15 @@ export default function PortalLayout() {
                     type="button"
                     onClick={() => handleRailCategoryClick(cat)}
                     title={`${cat.label} (${cat.modules.length} Modules)`}
-                    className={`relative flex h-11 w-full flex-col items-center justify-center rounded-xl transition-all ${
+                    className={`relative flex h-12 w-full flex-col items-center justify-center gap-0.5 rounded-xl transition-all ${
                       active
-                        ? "bg-blue-600 text-white shadow-sm"
-                        : "text-slate-600 hover:bg-blue-50 hover:text-blue-700"
+                        ? "bg-gradient-to-br from-blue-600 to-indigo-600 text-white shadow-sm"
+                        : "text-slate-600 hover:bg-blue-50/90 hover:text-blue-700"
                     }`}
                   >
                     <Icon size={17} />
-                    <span className="mt-0.5 text-[8.5px] font-extrabold leading-none opacity-80">
-                      {cat.modules.length}
+                    <span className="text-[9.5px] font-semibold leading-none tracking-tight">
+                      {shortLabel}
                     </span>
                   </button>
                 );
@@ -796,9 +811,12 @@ export default function PortalLayout() {
                 type="button"
                 onClick={handleSignOut}
                 title="Sign Out"
-                className="mt-auto flex h-10 w-full items-center justify-center rounded-xl text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
+                className="mt-auto flex h-11 w-full flex-col items-center justify-center gap-0.5 rounded-xl text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600"
               >
-                <LogOut size={17} />
+                <LogOut size={16} />
+                <span className="text-[9px] font-semibold leading-none">
+                  Logout
+                </span>
               </button>
             </div>
           )}
@@ -833,6 +851,41 @@ export default function PortalLayout() {
                   >
                     <X size={18} />
                   </button>
+                </div>
+
+                {/* Mobile quick campus switcher & back CTA */}
+                <div className="space-y-2 border-b border-slate-100 px-3 pb-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      handleMyShoolini();
+                    }}
+                    className="flex h-9 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-orange-500 to-amber-500 px-3 text-xs font-bold text-white shadow-sm"
+                  >
+                    <ArrowLeft size={14} />
+                    Go back to myShoolini
+                  </button>
+
+                  <div className="sm:hidden">
+                    <label className="mb-1 block text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                      Active Campus
+                    </label>
+                    <select
+                      value={campus}
+                      onChange={(e) => {
+                        setCampus(e.target.value);
+                        toast.success(`Switched to ${e.target.value}`);
+                      }}
+                      className="h-9 w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 text-xs font-semibold text-slate-800 outline-none focus:border-blue-600"
+                    >
+                      {CAMPUSES.map((item) => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 </div>
 
                 <div className="min-h-0 flex-1">
