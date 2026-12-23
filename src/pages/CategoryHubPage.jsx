@@ -94,9 +94,9 @@ export default function CategoryHubPage({ categoryId }) {
           >
             <div className="flex min-w-0 items-center gap-3">
               <span
-                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${category.accent} text-xs font-bold text-white shadow-xs`}
+                className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br ${category.accent} text-white shadow-xs`}
               >
-                {idx + 1}
+                <Icon size={17} />
               </span>
               <div className="min-w-0">
                 <p className="truncate text-xs font-bold text-slate-900 group-hover:text-blue-700">

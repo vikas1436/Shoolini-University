@@ -227,7 +227,7 @@ export default function HomePage() {
                   </span>
                 </div>
                 <p className="mt-2.5 text-xs font-bold text-slate-900 group-hover:text-blue-700">
-                  {cat.order}. {cat.label}
+                  {cat.label}
                 </p>
               </motion.button>
             );

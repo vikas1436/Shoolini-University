@@ -360,9 +360,7 @@ function SidebarTree({
                   >
                     <Icon size={13} />
                   </span>
-                  <span className="truncate">
-                    {cat.order}. {cat.label}
-                  </span>
+                  <span className="truncate">{cat.label}</span>
                   <span
                     className={`ml-auto shrink-0 rounded-full px-1.5 py-0.5 text-[10px] font-extrabold ring-1 ${cat.badgeTone}`}
                   >
@@ -403,7 +401,7 @@ function SidebarTree({
                     </div>
 
                     <div className="max-h-64 space-y-0.5 overflow-y-auto p-1.5">
-                      {cat.modules.map((mod, mIdx) => (
+                      {cat.modules.map((mod) => (
                         <NavLink
                           key={mod.path}
                           to={mod.path}
@@ -416,9 +414,7 @@ function SidebarTree({
                             }`
                           }
                         >
-                          <span className="w-4 shrink-0 text-[10px] font-bold opacity-65">
-                            {mIdx + 1}.
-                          </span>
+                          <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-current opacity-50" />
                           <span className="truncate">{mod.label}</span>
                         </NavLink>
                       ))}
@@ -781,7 +777,7 @@ export default function PortalLayout() {
                     key={cat.id}
                     type="button"
                     onClick={() => handleRailCategoryClick(cat)}
-                    title={`${cat.order}. ${cat.label} (${cat.modules.length} Modules)`}
+                    title={`${cat.label} (${cat.modules.length} Modules)`}
                     className={`relative flex h-11 w-full flex-col items-center justify-center rounded-xl transition-all ${
                       active
                         ? "bg-blue-600 text-white shadow-sm"
