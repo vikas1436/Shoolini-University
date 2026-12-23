@@ -512,9 +512,9 @@ function PortalHeader({ prefersReducedMotion }) {
 
           <div className="flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white/95 px-2 py-1 shadow-xs sm:gap-3 sm:px-3">
             <Logo
-              type="elogisol"
-              alt="ELOGISOL"
-              className="h-4 w-auto max-w-[58px] sm:h-5 sm:max-w-[96px] [@media(min-height:760px)]:sm:h-6"
+              type="suyo"
+              alt="SUYOG"
+              className="h-5 w-auto max-w-[58px] mix-blend-multiply sm:h-6 sm:max-w-[96px] [@media(min-height:760px)]:sm:h-7"
             />
 
             <span
@@ -523,9 +523,9 @@ function PortalHeader({ prefersReducedMotion }) {
             />
 
             <Logo
-              type="suyo"
-              alt="SUYOG"
-              className="h-5 w-auto max-w-[58px] mix-blend-multiply sm:h-6 sm:max-w-[96px] [@media(min-height:760px)]:sm:h-7"
+              type="elogisol"
+              alt="ELOGISOL"
+              className="h-4 w-auto max-w-[58px] sm:h-5 sm:max-w-[96px] [@media(min-height:760px)]:sm:h-6"
             />
           </div>
         </div>
