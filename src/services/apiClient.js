@@ -1,54 +1,58 @@
 import axios from "axios";
+import { ENV, STORAGE_KEYS, UNAUTHORIZED_EVENT } from "../config/env";
 
-export const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5000/api";
-
-export const USE_MOCK_API = import.meta.env.VITE_USE_MOCK_API !== "false";
-
-export const TOKEN_STORAGE_KEY = "elogisol_token";
-export const AUTH_STORAGE_KEY = "elogisol_auth";
-
-const apiClient = axios.create({
-  baseURL: API_BASE_URL,
-  timeout: 15000,
+export const apiClient = axios.create({
+  baseURL: ENV.API_BASE_URL,
+  timeout: ENV.API_TIMEOUT,
   headers: {
     "Content-Type": "application/json",
+    Accept: "application/json",
   },
 });
 
-// Attach Bearer token automatically when available
 apiClient.interceptors.request.use(
   (config) => {
-    const token = localStorage.getItem(TOKEN_STORAGE_KEY);
+    const token = localStorage.getItem(STORAGE_KEYS.TOKEN);
+    const campus = localStorage.getItem(STORAGE_KEYS.CAMPUS);
+
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
+    if (campus) {
+      config.headers["X-Campus-Name"] = campus;
+    }
+
     return config;
   },
   (error) => Promise.reject(error)
 );
 
-// Normalize API errors & handle expired sessions in one place
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    const status = error?.response?.status;
-    if (status === 401) {
-      localStorage.removeItem(TOKEN_STORAGE_KEY);
-      localStorage.removeItem(AUTH_STORAGE_KEY);
-      if (window.location.pathname !== "/login") {
-        window.location.assign("/login");
-      }
+    if (error?.response?.status === 401 && !ENV.USE_MOCK_API) {
+      localStorage.removeItem(STORAGE_KEYS.TOKEN);
+      localStorage.removeItem(STORAGE_KEYS.AUTH);
+      window.dispatchEvent(new CustomEvent(UNAUTHORIZED_EVENT));
     }
 
-    const message =
-      error?.response?.data?.message ||
-      error?.response?.data?.error ||
-      error?.message ||
-      "Something went wrong while communicating with the server.";
-
-    return Promise.reject(new Error(message));
+    return Promise.reject(error);
   }
 );
 
-export default apiClient;
+export function getApiErrorMessage(
+  error,
+  fallback = "Something went wrong. Please try again."
+) {
+  if (!error) return fallback;
+  if (typeof error === "string") return error;
+
+  const responseData = error?.response?.data;
+  if (typeof responseData === "string") return responseData;
+  if (responseData?.message) return responseData.message;
+  if (responseData?.error) return responseData.error;
+  if (error?.message) return error.message;
+
+  return fallback;
+}

@@ -1,18 +1,16 @@
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { ENV, STORAGE_KEYS, UNAUTHORIZED_EVENT } from "../config/env";
 import {
   CAMPUSES,
   INITIAL_RECEIPTS,
   INITIAL_STUDENTS,
 } from "../data/portalData";
-import {
-  AUTH_STORAGE_KEY,
-  TOKEN_STORAGE_KEY,
-} from "../services/apiClient";
+import { authService, portalService } from "../services";
 import { PortalContext } from "./usePortal";
 
 function readStoredAuth() {
   try {
-    const raw = localStorage.getItem(AUTH_STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEYS.AUTH);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed?.isAuthenticated) {
@@ -35,63 +33,115 @@ function readStoredAuth() {
 
 export function PortalProvider({ children }) {
   const [auth, setAuth] = useState(() => readStoredAuth());
-  const [campus, setCampus] = useState(CAMPUSES[0]);
+  const [campus, setCampusState] = useState(
+    () => localStorage.getItem(STORAGE_KEYS.CAMPUS) || CAMPUSES[0]
+  );
   const [students, setStudents] = useState(INITIAL_STUDENTS);
   const [receipts, setReceipts] = useState(INITIAL_RECEIPTS);
 
-  const signIn = (payload) => {
+  const setCampus = useCallback((nextCampus) => {
+    setCampusState(nextCampus);
+    localStorage.setItem(STORAGE_KEYS.CAMPUS, nextCampus);
+  }, []);
+
+  const signIn = useCallback((payload, token = "") => {
     const session = {
       isAuthenticated: true,
       username: payload.username,
       displayName: payload.displayName || "Demo User",
       role: payload.role || "Accounts Administrator",
-      loginAt: payload.loginAt,
+      loginAt: payload.loginAt || new Date().toISOString(),
     };
 
-    localStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(session));
-    if (payload.token) {
-      localStorage.setItem(TOKEN_STORAGE_KEY, payload.token);
+    localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(session));
+    if (token) {
+      localStorage.setItem(STORAGE_KEYS.TOKEN, token);
     }
     setAuth(session);
-  };
+  }, []);
 
-  const signOut = () => {
-    localStorage.removeItem(AUTH_STORAGE_KEY);
-    localStorage.removeItem(TOKEN_STORAGE_KEY);
+  const signOut = useCallback(() => {
+    authService.logout();
+    localStorage.removeItem(STORAGE_KEYS.AUTH);
+    localStorage.removeItem(STORAGE_KEYS.TOKEN);
     setAuth(null);
-  };
+  }, []);
 
-  const addStudent = (newStudent) => {
-    setStudents((prev) => [newStudent, ...prev]);
-  };
-
-  const recordOfflinePayment = (paymentInput) => {
-    const amountNum = Number(paymentInput.amount) || 0;
-    const newReceipt = {
-      receiptNo: paymentInput.receiptNo,
-      date: paymentInput.date,
-      enrolmentNo: paymentInput.enrolmentNo,
-      studentName: paymentInput.studentName,
-      program: paymentInput.program,
-      feeHead: paymentInput.feeHead,
-      mode: paymentInput.mode,
-      reference: paymentInput.reference,
-      amount: amountNum,
-      collectedBy: auth?.displayName || "Demo User",
-      status: paymentInput.mode === "Cheque" ? "Pending Clearing" : "Cleared",
+  // Auto-logout whenever backend returns HTTP 401 in live mode
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setAuth(null);
     };
 
-    setReceipts((prev) => [newReceipt, ...prev]);
-    setStudents((prev) =>
-      prev.map((stu) =>
-        stu.enrolmentNo === paymentInput.enrolmentNo
-          ? { ...stu, paidFee: stu.paidFee + amountNum }
-          : stu
-      )
-    );
+    window.addEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
+    return () =>
+      window.removeEventListener(UNAUTHORIZED_EVENT, handleUnauthorized);
+  }, []);
 
-    return newReceipt;
-  };
+  // Hydrate students & receipts from real backend when VITE_USE_MOCK=false
+  useEffect(() => {
+    if (ENV.USE_MOCK_API || !auth?.isAuthenticated) return;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const [liveStudents, liveReceipts] = await Promise.all([
+          portalService.listStudents(),
+          portalService.listReceipts(),
+        ]);
+
+        if (!cancelled) {
+          if (liveStudents.length) setStudents(liveStudents);
+          if (liveReceipts.length) setReceipts(liveReceipts);
+        }
+      } catch {
+        // Keep current state gracefully if backend endpoint is not wired yet
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [auth?.isAuthenticated, campus]);
+
+  const addStudent = useCallback(async (newStudent) => {
+    const saved = await portalService.createStudent(newStudent);
+    setStudents((prev) => [saved, ...prev]);
+    return saved;
+  }, []);
+
+  const recordOfflinePayment = useCallback(
+    async (paymentInput) => {
+      const amountNum = Number(paymentInput.amount) || 0;
+      const newReceipt = {
+        receiptNo: paymentInput.receiptNo,
+        date: paymentInput.date,
+        enrolmentNo: paymentInput.enrolmentNo,
+        studentName: paymentInput.studentName,
+        program: paymentInput.program,
+        feeHead: paymentInput.feeHead,
+        mode: paymentInput.mode,
+        reference: paymentInput.reference,
+        amount: amountNum,
+        collectedBy: auth?.displayName || "Demo User",
+        status: paymentInput.mode === "Cheque" ? "Pending Clearing" : "Cleared",
+      };
+
+      const saved = await portalService.createOfflineReceipt(newReceipt);
+
+      setReceipts((prev) => [saved, ...prev]);
+      setStudents((prev) =>
+        prev.map((stu) =>
+          stu.enrolmentNo === paymentInput.enrolmentNo
+            ? { ...stu, paidFee: stu.paidFee + amountNum }
+            : stu
+        )
+      );
+
+      return saved;
+    },
+    [auth?.displayName]
+  );
 
   return (
     <PortalContext.Provider
@@ -105,6 +155,7 @@ export function PortalProvider({ children }) {
         signOut,
         addStudent,
         recordOfflinePayment,
+        apiMode: ENV.USE_MOCK_API ? "mock" : "live",
       }}
     >
       {children}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   AnimatePresence,
@@ -24,7 +24,9 @@ import {
 import { toast } from "sonner";
 
 import Logo from "../components/Logo";
+import { STORAGE_KEYS } from "../config/env";
 import { usePortal } from "../context/usePortal";
+import { authService } from "../services";
 
 const PAYMENT_GUIDE_URL =
   "https://www.youtube.com/watch?v=0fkSCemHBSo";
@@ -672,7 +674,6 @@ export default function LoginPage() {
   const [capsLockOn, setCapsLockOn] = useState(false);
 
   const prefersReducedMotion = useReducedMotion();
-  const loginTimerRef = useRef(null);
 
   const mouseX = useMotionValue(-300);
   const mouseY = useMotionValue(-300);
@@ -683,14 +684,6 @@ export default function LoginPage() {
   const normY = useMotionValue(0);
   const smoothNormX = useSpring(normX, { stiffness: 85, damping: 22 });
   const smoothNormY = useSpring(normY, { stiffness: 85, damping: 22 });
-
-  useEffect(() => {
-    return () => {
-      if (loginTimerRef.current) {
-        clearTimeout(loginTimerRef.current);
-      }
-    };
-  }, []);
 
   const handlePointerMove = (e) => {
     if (prefersReducedMotion || e.pointerType !== "mouse") return;
@@ -720,7 +713,7 @@ export default function LoginPage() {
     }
   };
 
-  const handleLogin = (e) => {
+  const handleLogin = async (e) => {
     e.preventDefault();
     if (loading) return;
     setError("");
@@ -732,33 +725,28 @@ export default function LoginPage() {
       return;
     }
 
-    if (trimmedUsername !== DEMO_USERNAME || password !== DEMO_PASSWORD) {
-      setError("Invalid username or password.");
-      return;
-    }
-
     setLoading(true);
 
-    loginTimerRef.current = setTimeout(() => {
-      const now = new Date();
-
-      if (remember) {
-        localStorage.setItem("elogisol_remembered_username", DEMO_USERNAME);
-      } else {
-        localStorage.removeItem("elogisol_remembered_username");
-      }
-
-      signIn({
-        username: DEMO_USERNAME,
-        displayName: "Demo User",
-        role: "Accounts Administrator",
-        loginAt: now.toISOString(),
+    try {
+      const { token, user } = await authService.login({
+        username: trimmedUsername,
+        password,
       });
 
-      toast.success("Welcome back, Demo User!");
-      setLoading(false);
+      if (remember) {
+        localStorage.setItem(STORAGE_KEYS.REMEMBERED_USERNAME, user.username);
+      } else {
+        localStorage.removeItem(STORAGE_KEYS.REMEMBERED_USERNAME);
+      }
+
+      signIn(user, token);
+      toast.success(`Welcome back, ${user.displayName}!`);
       navigate("/home", { replace: true });
-    }, 800);
+    } catch (err) {
+      setError(err?.message || "Invalid username or password.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
